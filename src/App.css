@@ -1,38 +1,145 @@
-.App {
+@font-face {
+  font-family: 'Retrograde-Regular';
+  src: url('./assets/Retrograde-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+body {
+  font-family: 'Retrograde-Regular', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+.home-container {
+  width: 400px;
+  height: 400px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-}
+  box-sizing: border-box;
+  position: relative; 
+  overflow: hidden;
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+  -webkit-app-region: drag;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+button, input, img {
+  -webkit-app-region: no-drag;
 }
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.home-content {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  padding-top: 60px;
+  padding-bottom: 20px;
+  box-sizing: border-box;
+}
+.affirmation-container {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  padding: 40px;
+  box-sizing: border-box;
+}
+.affirmation-text {
+  font-size: 18px;
+  color: white;
+  text-align: center;
+  line-height: 1.5;
+  text-shadow: 2px 2px 0px #000;
+  margin-left: 40px;
+  margin-bottom: 50px;
+}
+
+.background-morning { background-image: url('./assets/morning.png'); }
+.background-afternoon { background-image: url('./assets/afternoon.png'); }
+.background-evening { background-image: url('./assets/evening.png'); }
+.background-midnight { background-image: url('./assets/midnight.png'); }
+.home-controls {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+.title-text {
+  position: absolute;
+  top: -5px;
+  left:30px;
+  font-size: 12px;
   color: white;
 }
-
-.App-link {
-  color: #61dafb;
+.close-button {
+  position: absolute;
+  top: 5px;
+  right:5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.close-button img {
+  width: 13px;
+  height: 13px;
+}
+.minimize-button {
+  position: absolute;
+  top: 5px;
+  right: 23px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.minimize-button img {
+  width: 13px;
+  height: 13px;
+}
+.paint-footer {
+  display: flex;
+  width: 100%;
+  height: 26px;
+  background: #c0c0c0;
+  padding: 2px;
+  box-sizing: border-box;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.status-box {
+  position: relative;
+  height: 100%;
+  background: #c0c0c0;
+  border-left: 2px solid #808080;
+  border-top: 2px solid #808080;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.time-progress-well {
+  flex: 2; 
+}
+.date-well {
+  flex: 1.5;
+}
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: #01137a;
+  z-index: 1;
+  transition: width 0.5s linear;
+}
+.status-text {
+  position: relative;
+  z-index: 2;
+  color: white;
+  font-family: 'Retrograde-Regular', sans-serif;
+  font-size: 12px;
+  text-shadow: 1px 1px 0px #000;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
